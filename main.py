@@ -7,6 +7,14 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+# Force UTF-8 on stdout/stderr so emoji in log prints never crash on
+# non-UTF-8 consoles (e.g. Windows Thai cp874). Safe no-op on UTF-8 terminals.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 import sounddevice as sd
 from google import genai
 from google.genai import types
